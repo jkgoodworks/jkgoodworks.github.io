@@ -45,8 +45,10 @@ details[open] > summary { margin-bottom: 0.6em; }.term-btn { font: inherit; colo
 <p>With discrete steps, the accepting runs of length \(T\) of a nondeterministic machine correspond to the satisfying assignments of a formula of size \(T(\log T)^{O(1)}\), only a polylogarithmic factor larger than the number of steps (Schnorr, 1978; Cook, 1988), and planning as satisfiability encodes plans this way for SAT solvers (Kautz and Selman, 1992). In continuous time, the chain is a trajectory from \(x(0)\) to the goal whose rate of change is allowed at each instant: a boundary value problem. Numerical analysis refines a guessed solution by shooting (integrate forward, then correct the guess), the sequential approach, or by collocation (correct all time points at once), the simultaneous approach; neither says where a solution lies, and finding that is the search itself. (my view) Chain of thought resembles shooting with backtracking: it commits to choices one at a time and retracts them when they fail.</p>
 </details>
 <p>Chain of thought builds the chain serially: it writes every step and every retraction, in order. Inference compute scales it with longer chains, or more of them. A simultaneous solve guesses all steps and corrects each against the others, so an early step can change because of a later one without any attempt being written out; serial solving pays for every retraction in tokens.</p>
+<p>For example, given a graph&rsquo;s edges, a start and a goal, a serial search follows edges one at a time. A transformer trained on such graphs instead keeps, at every vertex at once, the set of vertices reachable from it; each layer merges these sets (if 3 is reachable from 1, and 5 from 3, then 5 from 1), so the reach grows exponentially with depth (Saparov et al., 2025).</p>
 <details>
-<summary>Examples</summary>
+<summary>Limits and other examples</summary>
+<p>Learning gets harder as graphs grow, and neither more parameters nor chain of thought fixes it (Saparov et al., 2025). Logarithmic depth is necessary and sufficient for tasks like graph connectivity (Sanford et al., 2024).</p>
 <p>When no step depends on later ones, a simultaneous solve only reaches the serial answer sooner: speculative decoding drafts tokens with a small model and checks them in one pass (Leviathan, Kalman and Matias, 2023). On Sudoku, where early cells depend on later ones, a discrete diffusion model solves 100% of puzzles against 20.7% for its autoregressive counterpart (Ye et al., 2025).</p>
 </details>
 <p>(my view) Combinatorial search over whole chains at once, inside the model&rsquo;s computation, can be scaled as a further axis.</p>
@@ -56,11 +58,6 @@ details[open] > summary { margin-bottom: 0.6em; }.term-btn { font: inherit; colo
 <details>
 <summary>Other looped models</summary>
 <p>Z.ai&rsquo;s GLM-5.4 runs 28 layers twice (announced 23 Nov 2026; open weights promised after safety hardening). Trained only on puzzles, recursive networks of 5–7M parameters solve 87% of Sudoku-Extreme and 85% of Maze-Hard instances with no chain of thought (Jolicoeur-Martineau, 2025).</p>
-</details>
-<p>Graph search shows the difference. Given a graph&rsquo;s edges, a start and a goal, a serial search follows edges one at a time. A transformer trained on such graphs instead keeps, at every vertex at once, the set of vertices reachable from it; each layer merges these sets (if 3 is reachable from 1, and 5 from 3, then 5 from 1), so the reach grows exponentially with depth (Saparov et al., 2025).</p>
-<details>
-<summary>Limits</summary>
-<p>Learning gets harder as graphs grow, and neither more parameters nor chain of thought fixes it (Saparov et al., 2025). Logarithmic depth is necessary and sufficient for tasks like graph connectivity (Sanford et al., 2024).</p>
 </details>
 <p>(my view) Scaling combinatorial search should happen in continuous computation, not across a text interface. Discrete constraints can be relaxed into continuous ones, the network&rsquo;s own kind of computation; the search then runs inside the network and uses its knowledge at every step, with no solver calls in between. Ideally, a model would combine facts it has just read in one pass, without a chain of thought. Looping alone could explain Astra&rsquo;s token efficiency and lower monitorability: steps once written out now run inside the network, whether or not it solves them simultaneously.</p>
 <details>
