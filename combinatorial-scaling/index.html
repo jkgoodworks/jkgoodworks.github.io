@@ -48,7 +48,7 @@ details[open] > summary { margin-bottom: 0.6em; }.term-btn { font: inherit; colo
 <p>For example, given a graph&rsquo;s edges, a start and a goal, a serial search follows edges one at a time. A transformer trained on such graphs instead keeps, at every vertex at once, the set of vertices reachable from it; each layer merges these sets (if 3 is reachable from 1, and 5 from 3, then 5 from 1), so the reach grows exponentially with depth (Saparov et al., 2025).</p>
 <details>
 <summary>Limits and other examples</summary>
-<p>Learning gets harder as graphs grow, and neither more parameters nor chain of thought fixes it (Saparov et al., 2025). Logarithmic depth is necessary and sufficient for tasks like graph connectivity (Sanford et al., 2024).</p>
+<p>The learned search has limits: it gets harder to learn as graphs grow, and neither more parameters nor chain of thought fixes this (Saparov et al., 2025). Depth is the bottleneck: deciding connectivity needs a number of layers that grows with the logarithm of the graph&rsquo;s size (Sanford et al., 2024), and adding depth is what looped models do.</p>
 <p>When no step depends on later ones, a simultaneous solve only reaches the serial answer sooner: speculative decoding drafts tokens with a small model and checks them in one pass (Leviathan, Kalman and Matias, 2023). On Sudoku, where early cells depend on later ones, a discrete diffusion model solves 100% of puzzles against 20.7% for its autoregressive counterpart (Ye et al., 2025).</p>
 </details>
 <p>(my view) Combinatorial search over whole chains at once, inside the model&rsquo;s computation, can be scaled as a further axis.</p>
